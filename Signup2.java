@@ -3,7 +3,6 @@ import java.awt.event.*;
 import javax.swing.*;
 
 public class Signup2 extends JFrame implements ActionListener{
-    long random;
     JTextField pan,aadhaar;
     JButton next;
     JRadioButton syes,sno,eyes,eno;
@@ -162,7 +161,6 @@ public class Signup2 extends JFrame implements ActionListener{
         setVisible(true);
     }
     public void actionPerformed(ActionEvent ae){
-        String formno = ""+random;
         String sreligion = (String)religion.getSelectedItem();
         String scategory = (String)category.getSelectedItem();
         String sincome = (String)income.getSelectedItem();
