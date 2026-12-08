@@ -204,6 +204,9 @@ public class Signup1 extends JFrame implements ActionListener{
                     String query = "insert into signup values('"+formno+"','"+name+"','"+fname+"','"+dob+"','"+gender+"','"+email+"','"+maritalstatus+"','"+address+"','"+city+"','"+pin+"','"+state+"')";
                     c.s.executeUpdate(query);
 
+                    setVisible(false);
+                    new Signup2(formno).setVisible(true);
+
 
                 }
 

@@ -1,18 +1,17 @@
 import java.awt.*;
-import javax.swing.*;
-import com.toedter.calendar.JDateChooser;
-// import java.util.*;
 import java.awt.event.*;
+import javax.swing.*;
 
 public class Signup2 extends JFrame implements ActionListener{
     long random;
-    JTextField nameTextField,fnameTextField,emailTextField,addressTextField,cityTextField,stateTextField,pinTextField;
+    JTextField pan,aadhaar;
     JButton next;
-    JRadioButton male, female, other , married , unmarried;
-    JDateChooser dateChooser;
+    JRadioButton syes,sno,eyes,eno;
+    JComboBox<String>religion,category,occupation,education,income;
+    String formno;
 
-
-    Signup2(){
+    Signup2(String formno){
+        this.formno = formno;
         setLayout(null);
 
         setTitle("NEW ACCOUNT APPLICATION FORM - PAGE 2");
@@ -28,7 +27,7 @@ public class Signup2 extends JFrame implements ActionListener{
         name.setBounds(100,140,100,30);
         add(name);
         String valReligion[] = {"Hindu","Muslim","Christian","Sikh","Other"};
-        JComboBox<String> religion = new JComboBox<>(valReligion);
+        religion = new JComboBox<>(valReligion);
         religion.setBounds(300,140,400,30);
         religion.setBackground(Color.white);
         add(religion);
@@ -39,115 +38,112 @@ public class Signup2 extends JFrame implements ActionListener{
         fname.setFont(new Font("Raleway", Font.BOLD, 20));
         fname.setBounds(100,190,200,30);
         add(fname);
-        fnameTextField = new JTextField();
-        fnameTextField.setFont(new Font("Raleway", Font.BOLD, 14));
-        fnameTextField.setBounds(300,190,400,30);
-        add(fnameTextField);
+
+        String valcategory[] = {"General","OBC","SC","ST","Other"};
+        category = new JComboBox<>(valcategory);
+        category.setBounds(300,190,400,30);
+        category.setBackground(Color.white);
+        add(category);
 
 
         JLabel dob = new JLabel("Income: ");
         dob.setFont(new Font("Raleway", Font.BOLD, 20));
         dob.setBounds(100,240,300,30);
         add(dob);
-        dateChooser = new JDateChooser();
-        dateChooser.setBounds(300,240,400,30);
-        dateChooser.setForeground(new Color(105,105,105));
-        add(dateChooser);
-        
+        String incomecategory[] = {"Null","<1,50,000","<2,50,000","<5,00,00","upto 10,00,000"};
+        income = new JComboBox<>(incomecategory);
+        income.setBounds(300,240,400,30);
+        income.setBackground(Color.white);
+        add(income);
+
 
         JLabel gender = new JLabel("Educational: ");
         gender.setFont(new Font("Raleway", Font.BOLD, 20));
         gender.setBounds(100,290,300,30);
         add(gender);
-       
-        male = new JRadioButton("Male");
-        male.setBounds(300,290,60,30);
-        male.setBackground(Color.white);
-        add(male);
     
-        female = new JRadioButton("Femle");
-        female.setBounds(450,290,60,30);
-        female.setBackground(Color.white);
-        add(female);
-
-        ButtonGroup gendergroup = new ButtonGroup();
-        gendergroup.add(male);
-        gendergroup.add(female);
-
-
         JLabel email = new JLabel("Qualification: ");
         email.setFont(new Font("Raleway", Font.BOLD, 20));
-        email.setBounds(100,340,300,30);
+        email.setBounds(100,315,200,30);
         add(email);
-        emailTextField = new JTextField();
-        emailTextField.setFont(new Font("Raleway", Font.BOLD, 14));
-        emailTextField.setBounds(300,340,400,30);
-        add(emailTextField);
+        String educationValues[] = {"Non-Graduation","Graduation","Post-Graduation","Doctorate","Other"};
+        education = new JComboBox<>(educationValues);
+        education.setBounds(300,315,400,30);
+        education.setBackground(Color.white);
+        add(education);
         
 
         JLabel marital = new JLabel("Occupation: ");
         marital.setFont(new Font("Raleway", Font.BOLD, 20));
         marital.setBounds(100,390,200,30);
         add(marital);
-
-        married = new JRadioButton("Married");
-        married.setBounds(300,390,100,30);
-        married.setBackground(Color.white);
-        add(married);
-    
-        unmarried = new JRadioButton("Unmarried");
-        unmarried.setBounds(450,390,100,30);
-        unmarried.setBackground(Color.white);
-        add(unmarried);
         
-        other = new JRadioButton("Other");
-        other.setBounds(630,390,100,30);
-        other.setBackground(Color.white);
-        add(other);
-        ButtonGroup maritalGroup = new ButtonGroup();
-        maritalGroup.add(married);
-        maritalGroup.add(unmarried);
-        maritalGroup.add(other);
+        String occupationValues[] = {"Salaried","Self-Employed","Businessman","Student","Retired","Other"};
+        occupation = new JComboBox<>(occupationValues);
+        occupation.setBounds(300,390,400,30);
+        occupation.setBackground(Color.white);
+        add(occupation);
+        
+        
 
 
         JLabel address = new JLabel("PAN No ");
         address.setFont(new Font("Raleway", Font.BOLD, 20));
         address.setBounds(100,440,200,30);
         add(address);
-        addressTextField = new JTextField();
-        addressTextField.setFont(new Font("Raleway", Font.BOLD, 14));
-        addressTextField.setBounds(300,440,400,30);
-        add(addressTextField);
+        pan = new JTextField();
+        pan.setFont(new Font("Raleway", Font.BOLD, 14));
+        pan.setBounds(300,440,400,30);
+        add(pan);
 
 
         JLabel city = new JLabel("Aadhaar No: ");
         city.setFont(new Font("Raleway", Font.BOLD, 20));
         city.setBounds(100,490,200,30);
         add(city);
-        cityTextField= new JTextField();
-        cityTextField.setFont(new Font("Raleway", Font.BOLD, 14));
-        cityTextField.setBounds(300,490,400,30);
-        add(cityTextField);
+        aadhaar= new JTextField();
+        aadhaar.setFont(new Font("Raleway", Font.BOLD, 14));
+        aadhaar.setBounds(300,490,400,30);
+        add(aadhaar);
 
 
         JLabel state = new JLabel("Senior Citizen: ");
         state.setFont(new Font("Raleway", Font.BOLD, 20));
         state.setBounds(100,540,200,30);
         add(state);
-        stateTextField= new JTextField();
-        stateTextField.setFont(new Font("Raleway", Font.BOLD, 14));
-        stateTextField.setBounds(300,540,400,30);
-        add(stateTextField);
+        
+        syes = new JRadioButton("Yes");
+        syes.setBounds(300,540,100,30);
+        syes.setBackground(Color.white);
+        add(syes);
+        sno = new JRadioButton("No");
+        sno.setBounds(450,540,100,30);
+        sno.setBackground(Color.white);
+        add(sno);
+        ButtonGroup maritalGroup = new ButtonGroup();
+        maritalGroup.add(syes);
+        maritalGroup.add(sno);
+
+        
         
         
         JLabel pincode = new JLabel("Existing Account: ");
         pincode.setFont(new Font("Raleway", Font.BOLD, 20));
         pincode.setBounds(100,590,200,30);
         add(pincode);
-        pinTextField= new JTextField();
-        pinTextField.setFont(new Font("Raleway", Font.BOLD, 14));
-        pinTextField.setBounds(300,590,400,30);
-        add(pinTextField);
+
+        eyes = new JRadioButton("Yes");
+        eyes.setBounds(300,590,100,30);
+        eyes.setBackground(Color.white);
+        add(eyes);
+        eno = new JRadioButton("No");
+        eno.setBounds(450,590,100,30);
+        eno.setBackground(Color.white);
+        add(eno);
+        ButtonGroup emaritalGroup = new ButtonGroup();
+        emaritalGroup.add(eyes);
+        emaritalGroup.add(eno);
+
 
 
         next = new JButton("Next");
@@ -167,40 +163,33 @@ public class Signup2 extends JFrame implements ActionListener{
     }
     public void actionPerformed(ActionEvent ae){
         String formno = ""+random;
-        String name = nameTextField.getText();
-        String fname = fnameTextField.getText();
-        String dob = ((JTextField) dateChooser.getDateEditor().getUiComponent()).getText();
-        String gender = null;
-        if(male.isSelected()){
-            gender = "Male";
+        String sreligion = (String)religion.getSelectedItem();
+        String scategory = (String)category.getSelectedItem();
+        String sincome = (String)income.getSelectedItem();
+        String seducation = (String)education.getSelectedItem();
+        String soccupation = (String)occupation.getSelectedItem();
+        String seniorcitizen = null;
+        if(syes.isSelected()){
+            seniorcitizen = "Yes";
         }
-        else if(female.isSelected()){
-            gender = "Female";
+        else if(sno.isSelected()){
+            seniorcitizen = "No";
         }
-        String email = emailTextField.getText();
-        String maritalstatus = null;
-        if (married.isSelected()){
-            maritalstatus = "Married";
-        }else if(unmarried.isSelected()){
-            maritalstatus = "Unmarried";
-        }else if(other.isSelected()){
-            maritalstatus = "Other";
+        String existingaccount = null;
+        if (eyes.isSelected()){
+            existingaccount = "Yes";
+        }else if(eno.isSelected()){
+            existingaccount = "No";
         }
-        String address = addressTextField.getText();
-        String city = cityTextField.getText();
-        String state = stateTextField.getText();
-        String pin = pinTextField.getText();
+        String span = pan.getText();
+        String saadhaar = aadhaar.getText();
+        
         
         try {
-            if(name.equals("")){
-                JOptionPane.showMessageDialog(null,"Name is Required");
-            }else{
-                    Conn c = new Conn();
-                    String query = "insert into signup values('"+formno+"','"+name+"','"+fname+"','"+dob+"','"+gender+"','"+email+"','"+maritalstatus+"','"+address+"','"+city+"','"+pin+"','"+state+"')";
-                    c.s.executeUpdate(query);
-
-
-                }
+               Conn c = new Conn();
+                String query = "insert into signup2 values('"+formno+"','"+sreligion+"','"+scategory+"','"+sincome+"','"+seducation+"','"+soccupation+"','"+span+"','"+saadhaar+"','"+existingaccount+"','"+seniorcitizen+"')";
+                c.s.executeUpdate(query);
+                //Signup 3 object
 
         } catch (Exception e) {
             System.out.println(e);
@@ -211,8 +200,7 @@ public class Signup2 extends JFrame implements ActionListener{
     }
 
     public static void main(String a[]){
-        new Signup2();
-    
+        new Signup2("");
     
     }
 
