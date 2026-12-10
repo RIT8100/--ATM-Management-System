@@ -1,6 +1,7 @@
-import javax.swing.*;
-import java.awt.event.*;
 import java.awt.*;
+import java.awt.event.*;
+import java.sql.*;
+import javax.swing.*;
 
 
 public class Login extends JFrame implements ActionListener{
@@ -83,6 +84,25 @@ public class Login extends JFrame implements ActionListener{
         }
         else if(ae.getSource() == login){
             System.out.println("LOGIN BUTTON TAPPED");
+            Conn conn = new Conn();
+            String card_number = cardTextField.getText();
+            String pin_number = pinTextField.getText();
+            String query = "select * from login where card_number = '"+card_number+"'and pin = '"+pin_number+"'";
+            
+            try {
+                ResultSet rs = conn.s.executeQuery(query);
+                if(rs.next()){
+                    setVisible(false);
+                    new Transactions(pin_number).setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null, "Incorrect Card Number or Pin");
+                }
+
+            } catch (Exception e) {
+                System.out.println(e);
+
+            }
+
 
         }
         else if(ae.getSource() == signup){
