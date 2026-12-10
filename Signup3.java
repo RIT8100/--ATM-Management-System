@@ -1,15 +1,18 @@
 import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
 import javax.swing.*;
 
 
-public class Signup3 extends JFrame{
+public class Signup3 extends JFrame implements ActionListener{
     
     JRadioButton r1 , r2 , r3 , r4;
     JCheckBox c1, c2, c3, c4, c5, c6, c7;
     JButton submit , cancel;
+    String formno;
 
-    Signup3(){
-
+    Signup3( String formno){
+        this.formno = formno;
         setLayout(null);
 
         JLabel l1 = new JLabel("Page 3: Account Details");
@@ -137,6 +140,7 @@ public class Signup3 extends JFrame{
         submit.setForeground(Color.WHITE);
         submit.setFont(new Font("Raleway", Font.BOLD,14));
         submit.setBounds(250,720,100,30);
+        submit.addActionListener(this);
         add(submit);
 
         cancel = new JButton("CANCEL");
@@ -144,6 +148,7 @@ public class Signup3 extends JFrame{
         cancel.setForeground(Color.WHITE);
         cancel.setFont(new Font("Raleway", Font.BOLD,14));
         cancel.setBounds(420,720,100,30);
+        cancel.addActionListener(this);
         add(cancel);
 
         getContentPane().setBackground(Color.WHITE);
@@ -154,12 +159,69 @@ public class Signup3 extends JFrame{
 
     }
 
+    public void actionPerformed(ActionEvent ae) {
+        if(ae.getSource() == submit){
+            String accountType = null;
+            if(r1.isSelected()){
+                accountType = "Savings Account";
+            }else if(r2.isSelected()){
+                accountType = "Fixed Deposit Account";
+            }else if(r3.isSelected()){
+                accountType = "Current Account";
+            }else if(r4.isSelected()){
+                accountType = "Reccuring Deposit  Account";
+            }
+            Random random  = new Random();
+
+            String card_number = ""+Math.abs((random.nextLong()%90000000L + 5040936000000000L));
+
+            String pin_number = ""+ Math.abs((random.nextLong() % 9000L) +1000L);
+        
+            String facility = "";
+            if(c1.isSelected()){
+                facility = facility + "ATM CARD ";
+            }if(c2.isSelected()){
+                facility = facility + " Interner Banking ,";
+            }if(c3.isSelected()){
+                facility = facility + " Mobile Banking ,";
+            }if(c4.isSelected()){
+                facility = facility + " Email Alerts ";
+            }if(c5.isSelected()){
+                facility = facility + " Cheque Book ";
+            }if(c6.isSelected()){
+                facility = facility + " E-Statement";
+            }
+
+            try {
+
+                if (accountType.equals("")) {
+                    JOptionPane.showMessageDialog(null, "Account Type is required");
+                }else{
+                    Conn conn = new Conn();
+                    String query1 = "insert into signup3 values('"+formno+"','"+accountType+"','"+card_number+"','"+pin_number+"','"+facility+"')";
+                    String query2 = "insert into login values('"+formno+"','"+card_number+"','"+pin_number+"')";
+                    conn.s.executeUpdate(query1);
+                    conn.s.executeUpdate(query2);
+
+                    JOptionPane.showMessageDialog(null, "Card Number: " + card_number + "\n PIN: "+pin_number);
+                }
+
+            } catch (Exception e) {
+                System.out.println(e);
+            }
+        
+        
+        }else if(ae.getSource()== cancel){
+
+        }
+    }
+
 
 
 
 
     public static void main(String[] args) {
-        new Signup3();
+        new Signup3("");
     }
 
 
