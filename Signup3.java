@@ -206,12 +206,18 @@ public class Signup3 extends JFrame implements ActionListener{
                     JOptionPane.showMessageDialog(null, "Card Number: " + card_number + "\n PIN: "+pin_number);
                 }
 
+                setVisible(false);
+                new Deposit(pin_number).setVisible(true);
+
+
             } catch (Exception e) {
                 System.out.println(e);
             }
         
         
         }else if(ae.getSource()== cancel){
+            setVisible(false);
+            new Login().setVisible(true);
 
         }
     }

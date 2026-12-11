@@ -68,7 +68,7 @@ public class Deposit extends JFrame implements ActionListener {
                     Conn conn = new Conn();
                     String query = "insert into bank values('"+pin_number+"','"+date+"','Deposit','"+cash_deposit+"')";
                     conn.s.executeUpdate(query);
-                    JOptionPane.showMessageDialog(null, "Rs"+cash_deposit+" deposited successfully");
+                    JOptionPane.showMessageDialog(null, "Rs"+cash_deposit+" Deposited successfully");
                     setVisible(false);
                     new Transactions(pin_number).setVisible(true);
                     
