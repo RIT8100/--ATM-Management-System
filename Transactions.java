@@ -81,10 +81,14 @@ public class Transactions extends JFrame implements ActionListener{
         }else if(ae.getSource() == deposit){
             setVisible(false);
             new Deposit(pin_number).setVisible(true);
-    }else if(ae.getSource() == cash_withdrawl){
+        }else if(ae.getSource() == cash_withdrawl){
         setVisible(false);
         new Withdrawl(pin_number).setVisible(true);
-    }
+        }else if(ae.getSource() == fast_cash){
+
+            setVisible(false);
+            new Fastcash(pin_number).setVisible(true);
+        }
     }
 
 
