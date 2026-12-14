@@ -80,8 +80,8 @@ public class Fastcash extends JFrame implements ActionListener{
             new Transactions(pin_number).setVisible(true);
         }else{
             String amount = ((JButton)ae.getSource()).getText().substring(3);
-            Conn c = new Conn();
             
+            Conn c = new Conn();
             try {
                 ResultSet rs = c.s.executeQuery("select * from bank where pin = '"+pin_number+"'");
                 int balance = 0;

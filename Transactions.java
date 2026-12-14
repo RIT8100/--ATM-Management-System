@@ -11,6 +11,7 @@ public class Transactions extends JFrame implements ActionListener{
     JButton deposit,cash_withdrawl,mini_statement,balance_enquiry,fast_cash,pin_change,exit;
 
     String pin_number;
+    int balance;
 
     Transactions(String pin_number){
         this.pin_number = pin_number;
@@ -85,7 +86,7 @@ public class Transactions extends JFrame implements ActionListener{
         
         }else if(ae.getSource() == cash_withdrawl){
             setVisible(false);
-            new Withdrawl(pin_number).setVisible(true);
+            new Withdrawl(pin_number,balance).setVisible(true);
 
         }else if(ae.getSource() == fast_cash){
             setVisible(false);
@@ -94,6 +95,9 @@ public class Transactions extends JFrame implements ActionListener{
         }else if(ae.getSource()== pin_change){
             setVisible(false);
             new Pin_Change(pin_number).setVisible(true);
+        }else if(ae.getSource()== balance_enquiry){
+            setVisible(false);
+            new Balance_Enquiry(pin_number).setVisible(true);
         }
     }
 
