@@ -86,7 +86,7 @@ public class Transactions extends JFrame implements ActionListener{
         
         }else if(ae.getSource() == cash_withdrawl){
             setVisible(false);
-            new Withdrawl(pin_number,balance).setVisible(true);
+            new Withdrawl(pin_number).setVisible(true);
 
         }else if(ae.getSource() == fast_cash){
             setVisible(false);
@@ -98,8 +98,12 @@ public class Transactions extends JFrame implements ActionListener{
         }else if(ae.getSource()== balance_enquiry){
             setVisible(false);
             new Balance_Enquiry(pin_number).setVisible(true);
+        }else if(ae.getSource() == mini_statement){
+            new Mini_Statement(pin_number).setVisible(true);
         }
     }
+
+    
 
 
     public static void main(String a[]){

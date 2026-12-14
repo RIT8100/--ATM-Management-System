@@ -25,15 +25,15 @@ public class Balance_Enquiry extends JFrame implements ActionListener{
         image.add(back);
 
         Conn c = new Conn();
-        int balance = 0;
+        long balance = 0;
         try {
             ResultSet rs = c.s.executeQuery("select * from bank where pin = '"+pin_number+"'");
             while(rs.next()){
                 if(rs.getString("type").equals("Deposit")){
-                    balance += Integer.parseInt(rs.getString("amount"));
+                    balance += Long.parseLong(rs.getString("amount"));
 
                 }else{
-                    balance -= Integer.parseInt(rs.getString("amount"));
+                    balance -= Long.parseLong(rs.getString("amount"));
                 }
             }
             }catch(Exception e){
