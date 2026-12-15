@@ -32,7 +32,7 @@ public class Balance_Enquiry extends JFrame implements ActionListener{
                 if(rs.getString("type").equals("Deposit")){
                     balance += Long.parseLong(rs.getString("amount"));
 
-                }else{
+                }else if(rs.getString("type").equals("Withdrawl")){
                     balance -= Long.parseLong(rs.getString("amount"));
                 }
             }

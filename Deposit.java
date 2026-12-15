@@ -56,37 +56,62 @@ public class Deposit extends JFrame implements ActionListener {
 
 
 
-    public void actionPerformed(ActionEvent ae){
+  public void actionPerformed(ActionEvent ae){
 
-        if(ae.getSource() == deposit){
-            String cash_deposit = amount.getText();
-            Date date = new Date();
-            if(cash_deposit.equals("")){
-                JOptionPane.showMessageDialog(null, "Please enter a Valid amount");
-            }else{
-                try {
-                    Conn conn = new Conn();
-                    String query = "insert into bank values('"+pin_number+"','"+date+"','Deposit','"+cash_deposit+"')";
-                    conn.s.executeUpdate(query);
-                    JOptionPane.showMessageDialog(null, "Rs"+cash_deposit+" Deposited successfully");
-                    setVisible(false);
-                    new Transactions(pin_number).setVisible(true);
-                    
-                } catch (Exception e) {
-                    System.out.println(e);
+    if(ae.getSource() == deposit){
+
+        String cash_deposit = amount.getText().trim();
+
+        if(cash_deposit.isEmpty()){
+
+            JOptionPane.showMessageDialog(null, "Please enter an amount");
+
+        } else {
+
+            try {
+
+                long depositAmount = Long.parseLong(cash_deposit);
+
+                if(depositAmount <= 0){
+
+                    JOptionPane.showMessageDialog(null, "Please enter an amount greater than zero");
+                    return;
+
                 }
-                
-            }
 
-        }else if(ae.getSource() == back){
-            setVisible(false);
-            new Transactions(pin_number).setVisible(true);
+                Conn conn = new Conn();
+
+                Date date = new Date();
+
+                String query = "insert into bank values('"+pin_number+"','"+date+"','Deposit','"+depositAmount+"')";
+
+                conn.s.executeUpdate(query);
+
+                JOptionPane.showMessageDialog(null, "Rs " + depositAmount + " Deposited successfully");
+
+                setVisible(false);
+                new Transactions(pin_number);
+
+            } catch(NumberFormatException e){
+
+                JOptionPane.showMessageDialog(null, "Please enter a valid numeric amount");
+
+            } catch(Exception e){
+
+                System.out.println(e);
+
+            }
 
         }
 
+    } else if(ae.getSource() == back){
+
+        setVisible(false);
+        new Transactions(pin_number);
+
     }
 
-
+}
     public static void main(String a[]){
         new Deposit("");
     }

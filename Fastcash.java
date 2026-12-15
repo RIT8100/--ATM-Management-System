@@ -83,14 +83,18 @@ public class Fastcash extends JFrame implements ActionListener{
             
             Conn c = new Conn();
             try {
-                ResultSet rs = c.s.executeQuery("select * from bank where pin = '"+pin_number+"'");
-                int balance = 0;
+                ResultSet rs = c.s.executeQuery("SELECT * FROM bank WHERE pin = '"+pin_number+"'");
+                long balance = 0;
                 while(rs.next()){
-                    if(rs.getString("type").equals("Deposit")){
-                        balance += Integer.parseInt(rs.getString("amount"));
+                    long transactionAmount = Long.parseLong(rs.getString("amount"));
 
-                    }else{
-                        balance -= Integer.parseInt(rs.getString("amount"));
+                    if(rs.getString("type").equals("Deposit")){
+
+                        balance += transactionAmount;
+
+                    }else if(rs.getString("type").equals("Withdrawl")){
+
+                        balance -= transactionAmount;
                     }
                 }
                 

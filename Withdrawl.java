@@ -1,5 +1,6 @@
 import java.awt.*;
 import java.awt.event.*;
+import java.sql.ResultSet;
 import java.util.Date;
 import javax.swing.*;
 
@@ -56,35 +57,83 @@ public class Withdrawl extends JFrame implements ActionListener {
 
 
 
-    public void actionPerformed(ActionEvent ae){
+   public void actionPerformed(ActionEvent ae) {
 
-        if(ae.getSource() == withdraw){
-            String cash_withdraw = amount.getText();
-            Date date = new Date();
-            if(cash_withdraw.equals("")){
-                JOptionPane.showMessageDialog(null, "Please enter a Valid amount");
-            }else{
-                try {
-                    Conn conn = new Conn();
-                    String query = "insert into bank values('"+pin_number+"','"+date+"','Withdrawl','"+cash_withdraw+"')";
-                    conn.s.executeUpdate(query);
-                    JOptionPane.showMessageDialog(null, "Rs"+cash_withdraw+" withdraw successfully");
-                    setVisible(false);
-                    new Transactions(pin_number).setVisible(true);
-                    
-                } catch (Exception e) {
-                    System.out.println(e);
-                }
-                
+    if (ae.getSource() == withdraw) {
+
+        String cash_withdraw = amount.getText().trim();
+
+        if (cash_withdraw.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please enter an amount");
+            return;
+        }
+
+        try {
+
+            long withdrawalAmount = Long.parseLong(cash_withdraw);
+
+            if (withdrawalAmount <= 0) {
+                JOptionPane.showMessageDialog(null, "Amount must be greater than zero");
+                return;
             }
 
-        }else if(ae.getSource() == back){
+            Conn conn = new Conn();
+
+            long balance = 0;
+
+            String query = "SELECT type, amount FROM bank WHERE pin = '" + pin_number + "'";
+
+            ResultSet rs = conn.s.executeQuery(query);
+
+            while (rs.next()) {
+
+                long transactionAmount = Long.parseLong(rs.getString("amount"));
+
+                if (rs.getString("type").equals("Deposit")) {
+                    balance += transactionAmount;
+                } else if (rs.getString("type").equals("Withdrawl")) {
+                    balance -= transactionAmount;
+                }
+            }
+
+            rs.close();
+
+            if (withdrawalAmount > balance) {
+
+                JOptionPane.showMessageDialog(null, "Insufficient Balance");
+                return;
+
+            }
+
+            Date date = new Date();
+
+            String insertQuery = "INSERT INTO bank VALUES('" + pin_number + "','" + date + "','Withdrawl','" + withdrawalAmount + "')";
+
+            conn.s.executeUpdate(insertQuery);
+
+            JOptionPane.showMessageDialog(null, "Rs " + withdrawalAmount + " withdrawn successfully");
+
             setVisible(false);
-            new Transactions(pin_number).setVisible(true);
+            new Transactions(pin_number);
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(null, "Please enter a valid numeric amount");
+
+        } catch (Exception e) {
+
+            System.out.println(e);
 
         }
 
+    } else if (ae.getSource() == back) {
+
+        setVisible(false);
+        new Transactions(pin_number);
+
     }
+
+}
 
 
     public static void main(String a[]){

@@ -47,7 +47,7 @@ public class Mini_Statement extends JFrame {
         }
         try {
             Conn conn = new Conn();
-            int bal = 0;
+            long bal = 0;
 
             StringBuilder statement = new StringBuilder("<html>");
 
@@ -64,11 +64,14 @@ public class Mini_Statement extends JFrame {
                         .append(rs.getString("amount"))
                         .append("<br><br>");
 
+                long transactionAmount = Long.parseLong(rs.getString("amount"));
+
                 if (rs.getString("type").equals("Deposit")) {
-                    bal += Integer.parseInt(rs.getString("amount"));
-                } 
-                else if (rs.getString("type").equals("Withdraw")) {
-                    bal -= Integer.parseInt(rs.getString("amount"));
+                    bal += transactionAmount;
+
+                } else if (rs.getString("type").equals("Withdrawl")) {
+                    bal -= transactionAmount;
+
                 }
             }
 
