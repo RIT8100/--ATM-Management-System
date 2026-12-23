@@ -73,52 +73,75 @@ public class Fastcash extends JFrame implements ActionListener{
 
     }
 
+
     public void actionPerformed(ActionEvent ae){
 
         if(ae.getSource() == exit){
             setVisible(false);
             new Transactions(pin_number).setVisible(true);
-        }else{
-            String amount = ((JButton)ae.getSource()).getText().substring(3);
-            
-            Conn c = new Conn();
-            try {
-                ResultSet rs = c.s.executeQuery("SELECT * FROM bank WHERE pin = '"+pin_number+"'");
-                long balance = 0;
-                while(rs.next()){
-                    long transactionAmount = Long.parseLong(rs.getString("amount"));
-
-                    if(rs.getString("type").equals("Deposit")){
-
-                        balance += transactionAmount;
-
-                    }else if(rs.getString("type").equals("Withdrawl")){
-
-                        balance -= transactionAmount;
-                    }
-                }
-                
-                if(ae.getSource() != exit && balance <Integer.parseInt(amount)){
-                    JOptionPane.showMessageDialog(null, "Insufficient Balance");
-                    return;
-                }
-                Date date = new Date();
-                String query = "insert into bank values('"+pin_number+"','"+date+"','Withdrawl','"+amount+"')";
-                c.s.executeUpdate(query);
-                JOptionPane.showMessageDialog(null, "Rs" + amount+ " Debited successfully");
-
-                setVisible(false);
-                new Transactions(pin_number).setVisible(true);
-
-            } catch (Exception e) {
-                System.out.println(e);
-            }
-        
+            return;
         }
-    }
 
+        String amount = ((JButton)ae.getSource()).getText().substring(3);
 
-    public static void main(String a[]){
+        Conn c = new Conn();
+
+        try {
+
+            ResultSet rs = c.s.executeQuery(
+                "SELECT * FROM bank WHERE pin = '"+pin_number+"'"
+            );
+
+            long balance = 0;
+
+            while(rs.next()){
+
+                long transactionAmount = Long.parseLong(
+                    rs.getString("amount")
+                );
+
+                if(rs.getString("type").equals("Deposit")){
+
+                    balance += transactionAmount;
+
+                }else if(rs.getString("type").equals("Withdrawl")){
+
+                    balance -= transactionAmount;
+                }
+            }
+            
+
+            System.out.println("PIN: " + pin_number);
+            System.out.println("Calculated Balance: " + balance);
+            System.out.println("Withdrawal Amount: " + amount);
+
+            if(balance < Long.parseLong(amount)){
+
+                JOptionPane.showMessageDialog(null, "Insufficient Balance");
+                rs.close();
+                c.c.close();
+                return;
+            }
+
+            rs.close();
+
+            Date date = new Date();
+
+            String query = "insert into bank values('"+pin_number+"','"+date+"','Withdrawl','"+amount+"')";
+
+            c.s.executeUpdate(query);
+
+            c.c.close();
+
+            JOptionPane.showMessageDialog(null, "Rs " + amount + " Debited successfully");
+
+            setVisible(false);
+            new Transactions(pin_number).setVisible(true);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+}    public static void main(String a[]){
 
         new Fastcash("");
     }
